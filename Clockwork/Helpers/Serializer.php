@@ -54,7 +54,8 @@ class Serializer
 			if ($data instanceof \Closure) return [ '__type__' => 'anonymous function' ];
 
 			$className = get_class($data);
-			$objectHash = spl_object_hash($data);
+			// spl_object_hash() is deprecated as of PHP 8.6, spl_object_id() needs PHP 7.2
+			$objectHash = function_exists('spl_object_id') ? spl_object_id($data) : spl_object_hash($data);
 
 			if ($className === '__PHP_Incomplete_Class') return [ '__class__' => $className ];
 
